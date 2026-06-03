@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulasi SAT Geografi Kelas 10</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'fade-in-up': 'fadeInUp 0.5s ease-out',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen">
+
+  <!-- ================= SCREEN: START ================= -->
+  <div id="screen-start" class="min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="max-w-3xl w-full bg-slate-800 p-8 md:p-12 rounded-2xl shadow-2xl text-center border border-slate-700 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500"></div>
+      
+      <div class="mb-6 flex justify-center">
+         <svg class="w-20 h-20 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+      </div>
+      
+      <h1 class="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight text-white">
+        Simulasi SAT Geografi
+      </h1>
+      <h2 class="text-lg md:text-xl text-teal-300 font-semibold mb-6">
+        Materi: Litosfer, Pedosfer, Atmosfer, dan Hidrosfer
+      </h2>
+      
+      <div class="bg-slate-700/50 rounded-xl p-6 mb-8 text-left max-w-xl mx-auto border border-slate-600">
+        <h3 class="font-bold text-white mb-3">📋 Instruksi Latihan:</h3>
+        <ul class="list-disc pl-5 space-y-2 text-slate-300">
+          <li>Terdiri dari <strong>40 Soal Pilihan Ganda</strong> dan <strong>5 Soal Uraian</strong>.</li>
+          <li>Soal disesuaikan dengan materi pembentuk muka bumi, tanah, cuaca/iklim, dan perairan.</li>
+          <li>Terdapat pembahasan otomatis setelah menjawab setiap soal pilihan ganda.</li>
+          <li>Kerjakan dengan cermat untuk mendapatkan skor maksimal.</li>
+        </ul>
+      </div>
+
+      <button onclick="startQuiz()" class="bg-teal-600 hover:bg-teal-500 text-white font-bold py-4 px-10 rounded-full text-lg shadow-lg shadow-teal-500/30 transition transform hover:-translate-y-1">
+        Mulai Latihan Sekarang
+      </button>
+      
+      <p class="mt-8 text-xs text-slate-500">
+        Sumber: Latsol SAT Geografi Kelas 10
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN: QUIZ ================= -->
+  <div id="screen-quiz" class="hidden min-h-screen py-8 px-4">
+    <div class="max-w-4xl mx-auto">
+      
+      <!-- Header & Progress -->
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <span id="quiz-category" class="text-xs font-bold uppercase tracking-wider text-teal-400 bg-teal-900/30 px-3 py-1 rounded-full">
+            Kategori
+          </span>
+        </div>
+        <div id="quiz-progress-text" class="text-sm font-semibold text-slate-400">
+          Soal 1 / 40
+        </div>
+      </div>
+      <div class="w-full bg-slate-800 rounded-full h-2 mb-8 overflow-hidden">
+        <div id="quiz-progress-bar" class="bg-gradient-to-r from-emerald-500 to-teal-500 h-2 rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
+      </div>
+
+      <!-- Main Card -->
+      <div class="bg-slate-800 border border-slate-700 rounded-2xl shadow-xl overflow-hidden mb-6">
+        
+        <!-- Stimulus Box (Hidden if empty) -->
+        <div id="quiz-stimulus-container" class="bg-slate-700/30 p-5 md:p-8 border-b border-slate-700 text-slate-300 hidden">
+          <div class="flex gap-3 mb-3 items-center">
+            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            <h3 class="font-semibold text-white">Kasus / Stimulus</h3>
+          </div>
+          <p id="quiz-stimulus" class="whitespace-pre-wrap leading-relaxed text-sm md:text-base"></p>
+        </div>
+
+        <!-- Question Box -->
+        <div class="p-5 md:p-8">
+          <h2 id="quiz-question" class="text-xl md:text-2xl font-semibold mb-6 leading-snug text-white">
+            Pertanyaan
+          </h2>
+
+          <!-- Options -->
+          <div id="quiz-options" class="space-y-3">
+            <!-- Options will be injected here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedback & Next Button -->
+      <div id="quiz-feedback-container" class="hidden animate-fade-in-up">
+        <div id="quiz-feedback-box" class="p-6 rounded-2xl border mb-6">
+          <div class="flex items-center gap-3 mb-2">
+            <div id="quiz-feedback-icon"></div>
+            <h3 id="quiz-feedback-title" class="font-bold text-lg"></h3>
+          </div>
+          <div class="pl-10">
+            <p id="quiz-feedback-text" class="opacity-90 leading-relaxed text-sm md:text-base"></p>
+          </div>
+        </div>
+
+        <div class="flex justify-end pb-12">
+          <button onclick="handleNextQuestion()" id="quiz-next-btn" class="bg-teal-600 hover:bg-teal-500 text-white px-8 py-3 rounded-full font-bold shadow-lg flex items-center gap-2 transition">
+            Soal Berikutnya
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= SCREEN: RESULT ================= -->
+  <div id="screen-result" class="hidden min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="max-w-2xl w-full bg-slate-800 p-8 md:p-12 rounded-3xl shadow-2xl text-center border border-slate-700">
+      
+      <h2 class="text-3xl font-bold mb-8 text-white">Latihan Selesai! 🎉</h2>
+      
+      <div class="relative w-48 h-48 mx-auto mb-8">
+        <svg class="w-full h-full" viewBox="0 0 36 36">
+          <path class="text-slate-700" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+          <path id="result-circle" class="text-teal-500" stroke-dasharray="0, 100" stroke-width="3" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span id="result-score" class="text-5xl font-black text-white">0</span>
+          <span class="text-sm text-slate-400 mt-1">dari 100</span>
+        </div>
+      </div>
+
+      <div class="bg-slate-700/30 rounded-xl p-6 mb-8 border border-slate-600">
+        <p class="text-lg">
+          Kamu menjawab benar <strong id="result-correct" class="text-emerald-400 text-xl">0</strong> dari <strong id="result-total" class="text-teal-400 text-xl">40</strong> soal Pilihan Ganda.
+        </p>
+        <p id="result-message" class="mt-3 text-slate-400 italic">
+          Message
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button onclick="goToEssay()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-8 rounded-full shadow-lg transition">
+          Lanjut ke Soal Uraian 📝
+        </button>
+        <button onclick="startQuiz()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-8 rounded-full transition">
+          Ulangi Pilihan Ganda 🔄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN: ESSAY ================= -->
+  <div id="screen-essay" class="hidden min-h-screen py-10 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-3xl font-bold text-white mb-2">Bagian B: Soal Uraian</h2>
+          <p class="text-slate-400">Kerjakan soal-soal berikut dengan cermat dan teliti.</p>
+        </div>
+        <button onclick="toggleEssayAnswers()" id="essay-toggle-btn" class="border border-teal-500 text-teal-400 hover:bg-teal-500/10 px-5 py-2 rounded-full font-medium transition self-start">
+          Lihat Kunci Jawaban
+        </button>
+      </div>
+
+      <div id="essay-container" class="space-y-6">
+        <!-- Essays will be injected here -->
+      </div>
+
+      <div class="mt-10 mb-20 text-center">
+        <button onclick="goHome()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-8 rounded-full transition inline-flex items-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+          Kembali ke Beranda Utama
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- DATA SOAL PILIHAN GANDA GEOGRAFI (40 SOAL) ---
+    const questionsData = [
+      {
+        id: 1,
+        category: "Litosfer",
+        stimulus: "Penduduk di sebuah desa pesisir mengamati bahwa dermaga kayu tempat mereka menambat perahu dari tahun ke tahun tampak semakin tenggelam ke dalam air, sehingga seolah-olah permukaan air laut terus mengalami kenaikan secara perlahan.",
+        question: "Berdasarkan proses tektonisme, fenomena alam yang terjadi pada wilayah pesisir tersebut merupakan akibat dari...",
+        options: [
+          { key: "A", text: "Pergerakan orogenesa berupa lipatan pada batuan lunak" },
+          { key: "B", text: "Gerakan epirogenesa negatif yang menaikkan daratan" },
+          { key: "C", text: "Gerakan epirogenesa positif yang menurunkan daratan" },
+          { key: "D", text: "Aktivitas vulkanisme intrusif yang mengangkat batuan" },
+          { key: "E", text: "Patahan turun yang membentuk wilayah lembah sesar" }
+        ],
+        correct: "C",
+        explanation: "Epirogenesa adalah gerak pergeseran lapisan kulit bumi yang relatif lambat dan meliputi wilayah luas. Turunnya daratan sehingga seolah-olah air laut naik adalah ciri epirogenesa positif. Opsi B salah karena epirogenesa negatif membuat daratan naik. Opsi A, D, dan E salah karena skalanya sempit dan prosesnya berbeda."
+      },
+      {
+        id: 2,
+        category: "Pedosfer",
+        stimulus: "Seorang petani sayur di lereng Gunung Merbabu mendapati tanah di kebunnya sangat gembur, berwarna hitam keabu-abuan, dan memiliki tingkat kesuburan yang sangat tinggi untuk ditanami kol dan wortel.",
+        question: "Berdasarkan ciri fisik dan lokasi pembentukannya, jenis tanah yang mendominasi lahan pertanian tersebut adalah...",
+        options: [
+          { key: "A", text: "Tanah Andosol yang berasal dari abu vulkanik" },
+          { key: "B", text: "Tanah Laterit yang mengalami proses pencucian" },
+          { key: "C", text: "Tanah Organosol yang terbentuk di daerah rawa" },
+          { key: "D", text: "Tanah Aluvial yang berasal dari endapan sungai" },
+          { key: "E", text: "Tanah Terrarosa hasil pelapukan batu gamping" }
+        ],
+        correct: "A",
+        explanation: "Tanah di lereng gunung berapi yang berasal dari material abu vulkanik dan sangat subur disebut tanah Andosol (vulkanis). Opsi salah: Laterit miskin hara, Organosol (gambut) asam dan di rawa, Aluvial di hilir sungai, Terrarosa di kawasan karst/kapur."
+      },
+      {
+        id: 3,
+        category: "Atmosfer",
+        stimulus: "Saat terjadi badai matahari, partikel bermuatan listrik berinteraksi dengan molekul gas di atmosfer bumi, menghasilkan pendaran cahaya berwarna-warni yang menakjubkan di langit wilayah kutub yang dikenal sebagai Aurora.",
+        question: "Fenomena visual yang sangat indah tersebut terjadi pada lapisan atmosfer bumi yang memiliki fungsi utama untuk...",
+        options: [
+          { key: "A", text: "Membakar benda angkasa atau meteor yang jatuh" },
+          { key: "B", text: "Menjadi tempat terjadinya berbagai gejala cuaca" },
+          { key: "C", text: "Menyerap radiasi sinar ultraviolet dari matahari" },
+          { key: "D", text: "Menjadi jalur lintasan yang ideal bagi pesawat jet" },
+          { key: "E", text: "Memantulkan berbagai spektrum gelombang radio" }
+        ],
+        correct: "E",
+        explanation: "Aurora terjadi di lapisan Termosfer (Ionosfer). Lapisan ini juga berfungsi memantulkan gelombang radio karena adanya proses ionisasi atom. Opsi A adalah Mesosfer. Opsi B adalah Troposfer. Opsi C dan D adalah Stratosfer."
+      },
+      {
+        id: 4,
+        category: "Hidrosfer",
+        stimulus: "Di sebuah dataran rendah dengan struktur batuan yang relatif homogen dan kemiringan lereng yang landai, aliran sungai membentuk cabang-cabang anak sungai yang menyebar tidak teratur menyerupai struktur akar atau ranting pohon.",
+        question: "Pola aliran sungai yang terbentuk berdasarkan kondisi morfologi dan struktur batuan di wilayah tersebut dinamakan...",
+        options: [
+          { key: "A", text: "Pola aliran sungai berbentuk Radial Sentripetal" },
+          { key: "B", text: "Pola aliran sungai yang dinamakan tipe Dendritik" },
+          { key: "C", text: "Pola aliran sungai bersudut siku atau Rectangular" },
+          { key: "D", text: "Pola aliran sungai berbentuk Radial Sentrifugal" },
+          { key: "E", text: "Pola aliran sungai berbentuk sirip atau Trellis" }
+        ],
+        correct: "B",
+        explanation: "Pola dendritik memiliki ciri anak sungai yang menyebar seperti cabang pohon dan biasa terbentuk di dataran rendah atau daerah dengan batuan homogen. Opsi E (Trellis) terbentuk di daerah lipatan pegunungan. Opsi C (Rectangular) di daerah patahan. Opsi A dan D terbentuk di wilayah cekungan atau puncak gunung."
+      },
+      {
+        id: 5,
+        category: "Hidrosfer",
+        stimulus: "Penebangan hutan secara liar di hulu sungai sering kali menyebabkan bencana banjir bandang di hilir. Hilangnya vegetasi hutan berdampak langsung pada terganggunya salah satu tahapan krusial dalam siklus hidrologi.",
+        question: "Tahapan siklus hidrologi yang paling menurun drastis akibat hilangnya tutupan vegetasi hutan di wilayah tersebut adalah...",
+        options: [
+          { key: "A", text: "Evaporasi dari badan air ke udara" },
+          { key: "B", text: "Presipitasi dari awan menjadi hujan" },
+          { key: "C", text: "Kondensasi uap air menjadi titik awan" },
+          { key: "D", text: "Infiltrasi air hujan ke dalam pori tanah" },
+          { key: "E", text: "Run-off atau aliran air di permukaan" }
+        ],
+        correct: "D",
+        explanation: "Akar pohon berfungsi menahan air dan membantu air hujan meresap ke dalam tanah (infiltrasi). Jika hutan ditebang, resapan air (infiltrasi) menurun drastis, sehingga air langsung mengalir deras di permukaan (run-off meningkat), menyebabkan banjir."
+      },
+      {
+        id: 6,
+        category: "Atmosfer",
+        stimulus: "Pihak BMKG mengeluarkan peringatan dini cuaca ekstrem. Terlihat awan yang menjulang sangat tinggi secara vertikal, berwarna gelap pekat, dan bagian atasnya menyerupai bentuk landasan pandai besi (anvil).",
+        question: "Awan tersebut harus diwaspadai oleh dunia penerbangan karena dapat memicu hujan badai dan petir, yang diidentifikasi sebagai...",
+        options: [
+          { key: "A", text: "Awan Nimbostratus pembawa gerimis lama" },
+          { key: "B", text: "Awan Cumulonimbus dengan arus konveksi" },
+          { key: "C", text: "Awan Altocumulus yang membentuk lapisan" },
+          { key: "D", text: "Awan Cirrostratus penghasil fenomena halo" },
+          { key: "E", text: "Awan Stratocumulus penutup langit merata" }
+        ],
+        correct: "B",
+        explanation: "Awan Cumulonimbus (Cb) adalah awan perkembangan vertikal yang sangat tebal, gelap, puncaknya seperti landasan besi, dan menjadi penyebab utama hujan badai serta petir. Opsi A adalah awan hujan yang berlapis dan bentuknya tidak beraturan. Opsi C, D, dan E adalah jenis awan yang tidak menimbulkan badai ekstrem."
+      },
+      {
+        id: 7,
+        category: "Pedosfer",
+        stimulus: "Seorang peneliti sedang menggali profil tanah di sebuah hutan hujan tropis. Ia menemukan lapisan teratas yang terdiri dari serasah daun kering, ranting yang membusuk, dan sisa organisme yang belum sepenuhnya terurai.",
+        question: "Berdasarkan susunan profil tanah secara vertikal, lapisan teratas yang kaya akan bahan organik tersebut diklasifikasikan sebagai...",
+        options: [
+          { key: "A", text: "Horizon A atau sering disebut dengan Topsoil" },
+          { key: "B", text: "Horizon B yang menjadi zona penimbunan mineral" },
+          { key: "C", text: "Horizon C yang berisi material bahan induk lapuk" },
+          { key: "D", text: "Horizon R yang merupakan batuan induk keras" },
+          { key: "E", text: "Horizon O yang didominasi oleh material humus" }
+        ],
+        correct: "E",
+        explanation: "Horizon O adalah lapisan paling atas yang berupa lapisan organik berisi humus dan serasah daun. Horizon A adalah topsoil di bawahnya. Horizon B adalah subsoil. Horizon C adalah batuan induk mulai lapuk, dan R adalah batuan keras."
+      },
+      {
+        id: 8,
+        category: "Litosfer",
+        stimulus: "Dalam sebuah ekskursi geologi, siswa menemukan dua sampel batuan. Batuan X (Granit) memiliki kristal yang besar dan kasar, sedangkan Batuan Y (Basalt) memiliki kristal yang sangat halus bahkan nyaris tak terlihat.",
+        question: "Perbedaan ukuran kristal pada kedua batuan beku tersebut terjadi karena adanya perbedaan dalam proses pembentukannya, yaitu...",
+        options: [
+          { key: "A", text: "Granit terbentuk dari sedimen, basalt dari magma" },
+          { key: "B", text: "Granit mengalami metamorfosis, basalt tidak" },
+          { key: "C", text: "Granit membeku perlahan di dalam, basalt cepat di luar" },
+          { key: "D", text: "Granit terbentuk di laut dalam, basalt di daratan" },
+          { key: "E", text: "Granit membeku dengan sangat cepat dibandingkan basalt" }
+        ],
+        correct: "C",
+        explanation: "Granit adalah batuan beku dalam (intrusif) yang membeku perlahan di dalam kulit bumi, sehingga kristalnya kasar/besar. Basalt adalah batuan beku luar (ekstrusif) yang magmanya membeku cepat saat mencapai permukaan, sehingga kristalnya sangat halus."
+      },
+      {
+        id: 9,
+        category: "Pedosfer",
+        stimulus: "Untuk mencegah erosi pada lahan pertanian yang memiliki kemiringan lereng cukup curam, petani lokal mulai menerapkan teknik pembuatan teras/tangga secara berundak-undak pada lahannya.",
+        question: "Metode yang digunakan petani tersebut bertujuan untuk mengurangi laju aliran air permukaan, yang diklasifikasikan sebagai upaya...",
+        options: [
+          { key: "A", text: "Konservasi tanah dengan metode secara mekanik" },
+          { key: "B", text: "Konservasi tanah dengan pendekatan sifat kimiawi" },
+          { key: "C", text: "Konservasi tanah dengan cara vegetatif terpadu" },
+          { key: "D", text: "Upaya mitigasi bencana alam hidrometeorologis" },
+          { key: "E", text: "Peningkatan kualitas unsur hara secara biologis" }
+        ],
+        correct: "A",
+        explanation: "Pembuatan terasering (teras berundak) adalah salah satu bentuk metode mekanik (teknik sipil) dalam konservasi tanah untuk mengurangi erosi dan laju aliran air. Metode vegetatif menggunakan penanaman tumbuhan (reboisasi, strip cropping)."
+      },
+      {
+        id: 10,
+        category: "Hidrosfer",
+        stimulus: "Danau Toba di Sumatera Utara memiliki pulau kecil di tengahnya (Pulau Samosir) dan memiliki ukuran yang sangat luas. Danau ini terbentuk dari letusan dahsyat di masa lalu yang diikuti oleh amblesnya struktur dasar kaldera.",
+        question: "Berdasarkan proses genesis atau sejarah pembentukannya, Danau Toba dapat diklasifikasikan dengan tepat sebagai jenis...",
+        options: [
+          { key: "A", text: "Danau pelarutan atau danau kawasan Karst" },
+          { key: "B", text: "Danau bentukan erosi aliran sungai tapal kuda" },
+          { key: "C", text: "Danau yang murni terbentuk dari gempa tektonik" },
+          { key: "D", text: "Danau gabungan proses tektonik dan vulkanik" },
+          { key: "E", text: "Danau buatan akibat pembangunan waduk besar" }
+        ],
+        correct: "D",
+        explanation: "Danau Toba berawal dari letusan gunung api yang dahsyat (vulkanik) yang membentuk kaldera, lalu disusul oleh patahan/amblesan kerak bumi (tektonik) yang membentuk Pulau Samosir. Kombinasi ini disebut danau tektono-vulkanik."
+      },
+      {
+        id: 11,
+        category: "Litosfer",
+        stimulus: "Akibat tenaga tarikan yang kuat dari dalam bumi, sebuah blok batuan mengalami penurunan yang signifikan dibandingkan dengan blok batuan di sekitarnya, membentuk sebuah lembah yang curam.",
+        question: "Dalam struktur geologi patahan (fault), bagian lapisan kerak bumi yang mengalami penurunan dan membentuk lembah tersebut dinamakan...",
+        options: [
+          { key: "A", text: "Graben atau sering juga disebut dengan Slenk" },
+          { key: "B", text: "Horst yang merupakan bagian batuan yang naik" },
+          { key: "C", text: "Antiklinal pada bagian puncak struktur lipatan" },
+          { key: "D", text: "Sinklinal yang berada pada dasar lembah lipatan" },
+          { key: "E", text: "Intrusi magma berbentuk vertikal atau dinamakan Dike" }
+        ],
+        correct: "A",
+        explanation: "Pada patahan, bagian yang turun disebut Graben atau Slenk, sedangkan bagian yang naik disebut Horst. Antiklinal dan sinklinal adalah istilah untuk struktur lipatan, bukan patahan."
+      },
+      {
+        id: 12,
+        category: "Atmosfer",
+        stimulus: "Wilayah Kota Bogor dikenal sebagai \"Kota Hujan\". Angin yang membawa uap air bergerak menaiki lereng Gunung Salak, suhu udara mendingin secara lambat, membentuk awan, dan akhirnya turun sebagai hujan di lereng pegunungan.",
+        question: "Proses turunnya curah hujan akibat dorongan massa udara ke wilayah dataran tinggi tersebut dikenal dalam geografi sebagai...",
+        options: [
+          { key: "A", text: "Hujan konveksi karena penguapan siang hari" },
+          { key: "B", text: "Hujan frontal akibat pertemuan udara berbeda" },
+          { key: "C", text: "Hujan siklonal akibat adanya badai pusaran" },
+          { key: "D", text: "Hujan orografis akibat benturan relief gunung" },
+          { key: "E", text: "Hujan monsunal akibat angin musiman berubah" }
+        ],
+        correct: "D",
+        explanation: "Hujan orografis adalah hujan yang terjadi di daerah pegunungan karena massa udara terdorong naik melewati lereng gunung. Opsi A (Zenithal/konveksi) terjadi di daerah tropis karena pemanasan kuat. Opsi B (Frontal) karena pertemuan massa udara bersuhu berbeda."
+      },
+      {
+        id: 13,
+        category: "Atmosfer",
+        stimulus: "Pada bulan Desember hingga Februari, para nelayan tradisional di pantai utara Jawa sering kali enggan melaut. Pada periode ini, curah hujan sangat tinggi dan gelombang laut cukup besar akibat hembusan angin musiman.",
+        question: "Kondisi cuaca basah dan curah hujan tinggi yang terjadi di Indonesia pada periode bulan-bulan tersebut disebabkan oleh pengaruh...",
+        options: [
+          { key: "A", text: "Angin Pasat yang bergerak dari wilayah ekuator" },
+          { key: "B", text: "Angin Monsun Barat dari Samudra Hindia dan Asia" },
+          { key: "C", text: "Angin Monsun Timur yang berasal dari Australia" },
+          { key: "D", text: "Angin Darat yang bertiup kuat saat malam hari" },
+          { key: "E", text: "Angin Fohn yang bersifat kering serta menghanguskan" }
+        ],
+        correct: "B",
+        explanation: "Monsun Barat terjadi pada bulan Oktober hingga April, membawa uap air dari Samudra Hindia dan Asia, yang menyebabkan musim penghujan di Indonesia. Monsun Timur membawa udara kering dari Australia (kemarau)."
+      },
+      {
+        id: 14,
+        category: "Litosfer",
+        stimulus: "Pembentukan muka bumi tidak pernah berhenti. Ada tenaga yang bekerja mengangkat kerak bumi membentuk pegunungan Himalaya, namun ada pula tenaga iklim dan air yang perlahan mengikis bebatuan gunung tersebut.",
+        question: "Pernyataan berikut ini yang paling tepat membedakan antara sifat tenaga endogen dan tenaga eksogen dalam proses geologi adalah...",
+        options: [
+          { key: "A", text: "Endogen berasal dari luar dan bersifat membangun relief bumi" },
+          { key: "B", text: "Eksogen berasal dari dalam dan merusak bentuk bentang alam" },
+          { key: "C", text: "Endogen merombak bumi, sementara eksogen membentuk benua" },
+          { key: "D", text: "Keduanya berasal dari gaya gravitasi untuk meratakan daratan" },
+          { key: "E", text: "Endogen bersifat membangun bumi, eksogen merombak relief" }
+        ],
+        correct: "E",
+        explanation: "Tenaga endogen (tektonisme, vulkanisme) berasal dari dalam bumi dan bersifat membangun atau membentuk relief baru (dislokasi/deformasi). Tenaga eksogen (pelapukan, erosi) berasal dari luar bumi (iklim, air) dan bersifat merombak atau merusak bentukan dari tenaga endogen."
+      },
+      {
+        id: 15,
+        category: "Hidrosfer",
+        stimulus: "Sebuah desa mengebor tanah hingga kedalaman tertentu untuk mencari air bersih. Mereka menemukan sumber air yang memancar ke atas secara alami tanpa perlu dipompa karena terjepit di antara dua lapisan batuan kedap air.",
+        question: "Berdasarkan karakteristik akuifer dan tekanannya, jenis cadangan air tanah yang berhasil ditemukan oleh warga desa tersebut disebut...",
+        options: [
+          { key: "A", text: "Air tanah freatik yang posisinya sangat dangkal" },
+          { key: "B", text: "Air resapan permukaan atau yang disebut run-off" },
+          { key: "C", text: "Air tanah artesis yang memiliki tekanan hidrostatis" },
+          { key: "D", text: "Danau subterranean hasil pelarutan batu kapur" },
+          { key: "E", text: "Air juvenile yang terbentuk akibat aktivitas magma" }
+        ],
+        correct: "C",
+        explanation: "Air tanah artesis (air tanah dalam) berada di antara dua lapisan kedap air sehingga memiliki tekanan. Jika dibor, air bisa memancar naik. Air tanah freatik adalah air sumur biasa yang dangkal dan tidak memiliki tekanan yang memancar kuat."
+      },
+      {
+        id: 16,
+        category: "Pedosfer",
+        stimulus: "Lahan gambut di Sumatera memiliki kandungan asam organik yang sangat pekat, sehingga sulit ditanami tanaman pangan seperti padi tanpa adanya perlakuan khusus dari para praktisi pertanian setempat.",
+        question: "Untuk mengatasi kendala tingkat keasaman (pH) yang terlalu rendah pada lahan gambut tersebut, upaya perbaikan tanah yang tepat adalah...",
+        options: [
+          { key: "A", text: "Melakukan terasering pada seluruh lahan gambut" },
+          { key: "B", text: "Menanam jenis tumbuhan peneduh hutan meranggas" },
+          { key: "C", text: "Melakukan penimbunan dengan sampah plastik" },
+          { key: "D", text: "Melakukan teknik pengapuran menggunakan dolomit" },
+          { key: "E", text: "Meningkatkan irigasi dari air asin atau laut lepas" }
+        ],
+        correct: "D",
+        explanation: "Tanah gambut bersifat sangat asam. Konservasi kimia untuk menetralisir atau menaikkan pH tanah yang terlalu asam agar layak ditanami adalah dengan menambahkan kapur (pengapuran/dolomit). Opsi A dan B adalah konservasi fisik/vegetatif yang tidak mengubah pH secara langsung."
+      },
+      {
+        id: 17,
+        category: "Litosfer",
+        stimulus: "Pegunungan Andes di Amerika Selatan merupakan barisan gunung berapi aktif dan lipatan batuan yang membentang sangat panjang. Pegunungan ini terbentuk secara cepat dalam skala geologis akibat tumbukan lempeng tektonik.",
+        question: "Proses pengangkatan kerak bumi yang membentuk rangkaian pegunungan lipatan dalam waktu relatif cepat dan wilayah sempit dinamakan...",
+        options: [
+          { key: "A", text: "Epirogenesa negatif yang ditandai naiknya benua" },
+          { key: "B", text: "Epirogenesa positif yang menyebabkan laut meluas" },
+          { key: "C", text: "Orogenesa yang menghasilkan patahan dan lipatan" },
+          { key: "D", text: "Intrusi batolit yang membeku di kedalaman bumi" },
+          { key: "E", text: "Erosi struktural akibat tenaga eksogen berlebihan" }
+        ],
+        correct: "C",
+        explanation: "Orogenesa adalah gerakan pembentukan pegunungan (lipatan maupun patahan) yang berlangsung relatif cepat dan terjadi pada cakupan wilayah yang sempit akibat tumbukan lempeng. Epirogenesa berlangsung lambat di wilayah luas."
+      },
+      {
+        id: 18,
+        category: "Hidrosfer",
+        stimulus: "Sebuah kapal riset mengukur kedalaman laut dari bibir pantai menjauh ke arah samudra. Kedalaman perairan di awal pelayaran hanya sekitar 100 meter, cahaya matahari masih menembus dasar, dan banyak ditemukan terumbu karang.",
+        question: "Berdasarkan kedalamannya, zona perairan laut dangkal dan kaya akan biota laut yang sedang dilintasi kapal riset tersebut tergolong ke dalam...",
+        options: [
+          { key: "A", text: "Zona neritik yang sangat ideal bagi perkembangbiakan ikan" },
+          { key: "B", text: "Zona litoral yang tergenang hanya pada saat pasang naik" },
+          { key: "C", text: "Zona bathyal yang didominasi oleh lereng curam samudra" },
+          { key: "D", text: "Zona abisal dengan suhu ekstrem dingin dan sangat gelap" },
+          { key: "E", text: "Zona hadal yang berupa jurang laut terdalam di bumi" }
+        ],
+        correct: "A",
+        explanation: "Zona neritik adalah laut dangkal dengan kedalaman kurang dari 200 meter, sinar matahari masih tembus ke dasar, dan merupakan zona yang paling kaya ikan serta terumbu karang. Litoral adalah area pasang surut. Bathyal dan abisal lebih dalam dan gelap."
+      },
+      {
+        id: 19,
+        category: "Pedosfer",
+        stimulus: "Wilayah utara Pulau Jawa dilalui oleh sungai-sungai besar bermuatan material sedimen yang bermuara di Laut Jawa. Sepanjang ribuan tahun, endapan lumpur sungai ini menciptakan lahan dataran rendah yang luas.",
+        question: "Jenis tanah dominan yang terbentuk dari hasil sedimentasi aliran sungai dan sering dimanfaatkan untuk pertanian sawah tersebut adalah...",
+        options: [
+          { key: "A", text: "Tanah kapur yang miskin unsur hara di perbukitan" },
+          { key: "B", text: "Tanah aluvial yang berasal dari endapan lumpur" },
+          { key: "C", text: "Tanah andosol yang berasal dari lereng gunung" },
+          { key: "D", text: "Tanah organosol dari kawasan rawa genangan air" },
+          { key: "E", text: "Tanah regosol dari material pasir vulkanik kasar" }
+        ],
+        correct: "B",
+        explanation: "Tanah Aluvial terbentuk dari endapan lumpur aliran sungai dan sangat cocok dimanfaatkan untuk pertanian, terutama padi sawah di dataran rendah. Andosol dari abu vulkanik. Organosol dari tumbuhan rawa membusuk."
+      },
+      {
+        id: 20,
+        category: "Atmosfer",
+        stimulus: "Pak Budi ingin membuka perkebunan teh dan sayur-sayuran. Berdasarkan panduan dari ahli pertanian botani Eropa klasik, tanaman tersebut akan tumbuh optimal jika ditanam pada elevasi antara 1.500 hingga 2.500 meter di atas permukaan laut.",
+        question: "Pendekatan penentuan suhu dan kesesuaian tanaman budidaya yang dimanfaatkan Pak Budi didasarkan pada klasifikasi iklim menurut ahli...",
+        options: [
+          { key: "A", text: "Klasifikasi Iklim Koppen berdasarkan suhu hujan" },
+          { key: "B", text: "Klasifikasi Iklim Schmidt-Ferguson dengan nilai Q" },
+          { key: "C", text: "Klasifikasi Iklim Matahari berdasarkan letak lintang" },
+          { key: "D", text: "Klasifikasi Iklim Oldeman menggunakan bulan basah" },
+          { key: "E", text: "Klasifikasi Iklim Junghuhn berdasarkan ketinggian tempat" }
+        ],
+        correct: "E",
+        explanation: "Klasifikasi iklim Junghuhn membagi iklim berdasarkan ketinggian tempat (elevasi mdpl) dan jenis tanaman budidaya yang paling optimal, seperti teh dan sayuran di zona sejuk (1500-2500 mdpl). Iklim Koppen dan Schmidt-Ferguson berbasis pada data curah hujan dan suhu bulanan."
+      },
+      {
+        id: 21,
+        category: "Pedosfer",
+        stimulus: "Daerah resapan air perkotaan yang beralih fungsi menjadi perumahan beton membuat aliran permukaan semakin tinggi. Salah satu cara memperbaiki struktur pori tanah di area taman untuk mengurangi genangan air adalah tindakan vegetatif.",
+        question: "Langkah konservasi lahan secara vegetatif yang paling tepat untuk diterapkan di lingkungan pemukiman perkotaan tersebut adalah...",
+        options: [
+          { key: "A", text: "Membangun tanggul penahan sedimen cekdam" },
+          { key: "B", text: "Menyusun batu-batuan sejajar dengan garis kontur" },
+          { key: "C", text: "Membiarkan lahan kosong terbengkalai tanpa ditanami" },
+          { key: "D", text: "Menaburkan zat kimia penyubur untuk merangsang akar" },
+          { key: "E", text: "Menanam pohon pelindung dengan akar yang dalam" }
+        ],
+        correct: "E",
+        explanation: "Konservasi vegetatif melibatkan penggunaan tumbuhan/tanaman (biologis) untuk melindungi tanah, seperti menanam pohon pelindung (reboisasi/penghijauan) yang akarnya dapat meningkatkan infiltrasi. Opsi A dan B adalah metode mekanik. Opsi D adalah pendekatan kimia."
+      },
+      {
+        id: 22,
+        category: "Atmosfer",
+        stimulus: "Provinsi Nusa Tenggara Timur sering mengalami musim kemarau yang sangat panjang. Hujan hanya turun beberapa bulan saja, sehingga bentang alamnya didominasi oleh padang rumput yang diselingi sedikit pepohonan berkayu.",
+        question: "Jika dipetakan menggunakan sistem Klasifikasi Iklim Koppen, wilayah dengan tipe bioma padang rumput sabana tropis tersebut dilambangkan dengan huruf...",
+        options: [
+          { key: "A", text: "Tipe iklim Af (Hutan Hujan Tropis yang lebat)" },
+          { key: "B", text: "Tipe iklim Aw (Iklim Sabana Tropis musim kering panjang)" },
+          { key: "C", text: "Tipe iklim Am (Iklim Monsun Tropis masa transisi)" },
+          { key: "D", text: "Tipe iklim Bs (Iklim Stepa dengan padang rumput semi-gersang)" },
+          { key: "E", text: "Tipe iklim Cf (Iklim Sedang Basah hujan tanpa henti)" }
+        ],
+        correct: "B",
+        explanation: "Tipe Aw (Sabana Tropis) dalam sistem Koppen memiliki karakteristik musim kemarau panjang, curah hujan rendah, dan terdapat bioma sabana seperti di Nusa Tenggara Timur. Tipe Af (Hutan Hujan Tropis) curah hujan tinggi terus. Tipe Bs (Stepa) bukan tipe A (tropis) dan curah hujannya lebih rendah lagi."
+      },
+      {
+        id: 23,
+        category: "Litosfer",
+        stimulus: "Di sebuah museum geologi, dipamerkan sampel batubara yang terbentuk dari sisa-sisa tumbuhan prasejarah yang tertimbun di rawa selama jutaan tahun hingga memadat dan berubah struktur wujudnya.",
+        question: "Berdasarkan cara dan proses pembentukannya di alam bebas, batubara diklasifikasikan ke dalam golongan kelompok batuan...",
+        options: [
+          { key: "A", text: "Batuan Beku Intrusif akibat pendinginan magma lambat" },
+          { key: "B", text: "Batuan Metamorf Dinamo karena tekanan sesar ekstrem" },
+          { key: "C", text: "Batuan Metamorf Pneumatolitis karena intrusi gas panas" },
+          { key: "D", text: "Batuan Sedimen Organik akibat pengendapan sisa makhluk" },
+          { key: "E", text: "Batuan Sedimen Klastik akibat pelapukan batuan induk" }
+        ],
+        correct: "D",
+        explanation: "Batuan sedimen terbentuk dari material endapan. Batubara (coal) terbentuk dari endapan sisa organisme (tumbuhan) di lingkungan rawa purba yang memadat, sehingga masuk ke golongan batuan sedimen organik."
+      },
+      {
+        id: 24,
+        category: "Hidrosfer",
+        stimulus: "Sebuah peta topografi menampilkan wilayah berbukit-bukit memanjang hasil proses lipatan. Sungai utama mengalir lurus di dasar lembah lipatan, sementara anak-anak sungainya masuk hampir tegak lurus menuruni tebing lereng bukit.",
+        question: "Analisis visual pada sistem jaringan sungai di wilayah struktur lipatan pegunungan tersebut mencerminkan pembentukan pola aliran...",
+        options: [
+          { key: "A", text: "Pola aliran sungai berbentuk Radial Sentripetal" },
+          { key: "B", text: "Pola aliran sungai yang dinamakan tipe Dendritik" },
+          { key: "C", text: "Pola aliran sungai berbentuk sirip atau Trellis" },
+          { key: "D", text: "Pola aliran sungai bersudut siku atau Rectangular" },
+          { key: "E", text: "Pola aliran sungai berbentuk melingkar atau Annular" }
+        ],
+        correct: "C",
+        explanation: "Pola Trellis memiliki ciri anak sungai yang sejajar dan bermuara hampir tegak lurus ke sungai utama. Bentuknya menyamai sirip ikan atau pagar, dan karakteristik utamanya adalah terbentuk di daerah lipatan pegunungan. Rectangular di daerah patahan siku-siku."
+      },
+      {
+        id: 25,
+        category: "Hidrosfer",
+        stimulus: "Setelah hujan lebat mereda, sebagian air hujan tidak langsung mengalir ke selokan, melainkan perlahan meresap mengisi ruang-ruang kosong atau pori-pori di lapisan topsoil tanah kebun.",
+        question: "Pergerakan masuknya air hujan dari permukaan ke dalam lapisan atas tanah secara vertikal ini dikenal dalam siklus hidrologi dengan istilah...",
+        options: [
+          { key: "A", text: "Infiltrasi" },
+          { key: "B", text: "Perkolasi" },
+          { key: "C", text: "Evaporasi" },
+          { key: "D", text: "Presipitasi" },
+          { key: "E", text: "Transpirasi" }
+        ],
+        correct: "A",
+        explanation: "Infiltrasi adalah proses masuknya air dari permukaan bumi menembus ke dalam pori-pori tanah atas. Perkolasi adalah kelanjutan infiltrasi, yaitu aliran air tanah merembes lebih dalam lagi ke bawah menuju zona air tanah freatik/artesis."
+      },
+      {
+        id: 26,
+        category: "Pedosfer",
+        stimulus: "Untuk mengembangkan lahan pertanian pangan baru, pemerintah membuka area pesisir berawa di Kalimantan. Lahan tersebut selalu tergenang air masam, sirkulasi oksigen tanah buruk, dan kaya akan material tanaman lapuk.",
+        question: "Jenis tanah yang mendominasi karakteristik ekosistem rawa basah di pulau tersebut adalah...",
+        options: [
+          { key: "A", text: "Tanah Vulkanik dengan partikel pasir halus padat" },
+          { key: "B", text: "Tanah Regosol yang mudah tererosi air sungai" },
+          { key: "C", text: "Tanah Gambut atau Organosol berbahan sisa tumbuhan" },
+          { key: "D", text: "Tanah Aluvial yang subur karena kaya zat mineral laut" },
+          { key: "E", text: "Tanah Kapur yang berongga-rongga menahan air tanah" }
+        ],
+        correct: "C",
+        explanation: "Tanah Gambut (Organosol) terbentuk dari sisa tumbuhan rawa yang membusuk dalam kondisi tergenang air, memiliki sifat asam (pH rendah), dan lazim ditemukan di Kalimantan serta Sumatera."
+      },
+      {
+        id: 27,
+        category: "Atmosfer",
+        stimulus: "Masyarakat di kota Pontianak, Kalimantan Barat yang dilewati garis khatulistiwa, sering mengalami fenomena di mana matahari pagi memanaskan permukaan bumi sangat terik, udara memuai secara vertikal, lalu turun hujan lebat di sore hari.",
+        question: "Berdasarkan mekanisme pembentukan awannya, curah hujan yang rutin turun secara lokal pada wilayah beriklim tropis tersebut dinamakan...",
+        options: [
+          { key: "A", text: "Hujan Zenithal yang terjadi karena arus konvektif lokal" },
+          { key: "B", text: "Hujan Frontal akibat pertemuan massa udara panas dingin" },
+          { key: "C", text: "Hujan Orografis akibat tabrakan angin pegunungan" },
+          { key: "D", text: "Hujan Siklonal imbas dari putaran badai samudra" },
+          { key: "E", text: "Hujan Monsunal efek angin transisi beda benua" }
+        ],
+        correct: "A",
+        explanation: "Hujan Zenithal (konveksi) sering terjadi di daerah tropis karena pemanasan matahari yang kuat di siang hari, udara naik membentuk awan pekat, dan turun hujan di sore hari. Hujan frontal disebabkan pertemuan massa udara panas dan dingin."
+      },
+      {
+        id: 28,
+        category: "Litosfer",
+        stimulus: "Monumen bersejarah di kawasan industri besar mengalami kerusakan lebih cepat akibat guyuran hujan yang tercemar gas belerang dioksida dari pabrik, sehingga batu monumen menjadi terkikis dan berubah warna.",
+        question: "Proses penghancuran massa batuan akibat adanya reaksi persenyawaan dari polutan cair tersebut diklasifikasikan sebagai pelapukan tipe...",
+        options: [
+          { key: "A", text: "Pelapukan mekanik akibat insolasi sinar matahari" },
+          { key: "B", text: "Pelapukan organis oleh mikroorganisme lumut kerak" },
+          { key: "C", text: "Pelapukan biologis oleh akar pohon menembus celah" },
+          { key: "D", text: "Pelapukan fisika karena pembekuan kristal garam es" },
+          { key: "E", text: "Pelapukan kimiawi akibat pelarutan zat asam korosif" }
+        ],
+        correct: "E",
+        explanation: "Hancurnya batuan karena perubahan susunan kimia (seperti oksidasi pelarutan oleh hujan asam atau pelarutan kapur) adalah pelapukan kimiawi. Pelapukan fisik/mekanik terjadi karena perbedaan suhu ekstrem tanpa mengubah kimia batu. Pelapukan biologi oleh makhluk hidup."
+      },
+      {
+        id: 29,
+        category: "Atmosfer",
+        stimulus: "Para ilmuwan lingkungan mengampanyekan pembatasan gas CFC secara global demi mencegah bocornya lapisan gas trioksigen alamiah yang memayungi keselamatan kehidupan organik bumi.",
+        question: "Gas yang dimaksud berfungsi menyerap radiasi Ultraviolet berbahaya dan terkonsentrasi paling padat pada susunan lapisan atmosfer...",
+        options: [
+          { key: "A", text: "Troposfer yang penuh uap awan cuaca" },
+          { key: "B", text: "Mesosfer yang sangat dingin tanpa oksigen" },
+          { key: "C", text: "Termosfer tempat mengorbitnya stasiun antariksa" },
+          { key: "D", text: "Stratosfer dengan udara stabil tanpa arus konveksi" },
+          { key: "E", text: "Eksosfer perbatasan antara bumi dan ruang hampa" }
+        ],
+        correct: "D",
+        explanation: "Lapisan Ozon (O3) yang melindungi bumi dan menyerap radiasi ultraviolet (UV) terletak pada lapisan Stratosfer. Troposfer adalah lapisan cuaca terbawah."
+      },
+      {
+        id: 30,
+        category: "Litosfer",
+        stimulus: "Di sebuah tebing curam bekas pemotongan jalan raya, para insinyur geoteknik melihat formasi batuan sedimen yang meliuk-liuk membentuk lengkungan seperti bukit kecil bergelombang menanjak.",
+        question: "Dalam geomorfologi lipatan bumi, puncak lengkungan struktur batuan plastis yang membukit ke arah atas disebut...",
+        options: [
+          { key: "A", text: "Graben sebagai zona sesar jatuhan lempeng" },
+          { key: "B", text: "Antiklinal sebagai puncak punggung lipatan batuan" },
+          { key: "C", text: "Sinklinal sebagai bagian paling dasar cekungan lipatan" },
+          { key: "D", text: "Sesar mendatar akibat pergeseran energi transform" },
+          { key: "E", text: "Horst sebagai blok bebatuan keras yang terangkat lurus" }
+        ],
+        correct: "B",
+        explanation: "Pada bentuk struktur lipatan (fold), bagian puncak yang melengkung ke atas disebut Antiklinal, sedangkan bagian lembah yang melengkung ke bawah disebut Sinklinal. Graben dan Horst terjadi pada batuan keras/patahan."
+      },
+      {
+        id: 31,
+        category: "Hidrosfer",
+        stimulus: "Di wilayah hilir sungai berarus sangat lambat yang dipenuhi sedimen lumpur berkelok-kelok (meander), sering kali aliran sungai mencari jalan pintas lurus. Akibatnya, kelokan lama terputus dari aliran sungai utama.",
+        question: "Genangan air mati berbentuk cekungan melengkung sisa dari bekas kelokan sungai tua tersebut dinamakan jenis danau...",
+        options: [
+          { key: "A", text: "Danau tektonik akibat patahan lokal" },
+          { key: "B", text: "Danau tapal kuda (oxbow lake) bekas meander" },
+          { key: "C", text: "Danau glasial dari lelehan gletser mencair" },
+          { key: "D", text: "Danau kawah yang terisi penuh curah hujan" },
+          { key: "E", text: "Danau pelarutan dolina kawasan kapur" }
+        ],
+        correct: "B",
+        explanation: "Danau Tapal Kuda (Oxbow Lake) terbentuk dari sungai yang bermeander (berkelok) tajam. Saat arus memotong meander dan membentuk jalur lurus baru, tikungan lama terisolasi dan tertinggal sebagai danau mati berbentuk tapal kuda/U."
+      },
+      {
+        id: 32,
+        category: "Pedosfer",
+        stimulus: "Pada sebuah bukit, peneliti tanah mengambil dua sampel horizon. Di puncak lereng curam tanahnya sangat tipis nyaris terlihat batu induk, sementara di lembah bawahnya lapisan sedimen tanahnya sangat dalam dan gembur.",
+        question: "Berdasarkan perbandingan ketebalan lapisan solum tanah tersebut, faktor dominan pembentuk tanah yang sangat berpengaruh dalam kasus ini adalah...",
+        options: [
+          { key: "A", text: "Faktor Iklim (Curah Hujan dan Suhu) yang fluktuatif" },
+          { key: "B", text: "Faktor Organisme Biologis vegetasi pembentuk humus" },
+          { key: "C", text: "Faktor Batuan Induk dasar penyedia nutrisi mineral" },
+          { key: "D", text: "Faktor Waktu yang menandakan tingkat kematangan tanah" },
+          { key: "E", text: "Faktor Topografi (Relief) atau tingkat kemiringan wilayah" }
+        ],
+        correct: "E",
+        explanation: "Faktor Topografi/Relief (kemiringan lereng) sangat memengaruhi proses pembentukan dan tebal tipisnya tanah. Pada lereng curam, erosi kuat sehingga tanahnya tipis. Di lembah, sedimen menumpuk sehingga tanah tebal."
+      },
+      {
+        id: 33,
+        category: "Litosfer",
+        stimulus: "Pematung klasik Italia sangat menyukai bahan batuan yang kokoh bercorak urat elegan dan mudah dipahat. Batu ini dahulunya merupakan batu kapur biasa, namun terpapar panas intrusi magma mendadak sehingga struktur kristalnya berubah total.",
+        question: "Berdasarkan klasifikasi genesisnya, batu Marmer yang digunakan pematung tersebut dikategorikan sebagai jenis...",
+        options: [
+          { key: "A", text: "Batuan Metamorf Kontak akibat suhu panas ekstrem" },
+          { key: "B", text: "Batuan Beku Dalam yang membeku secara perlahan" },
+          { key: "C", text: "Batuan Sedimen Klastik runtuhan material organik" },
+          { key: "D", text: "Batuan Metamorf Dinamo imbas tekanan tektonik kuat" },
+          { key: "E", text: "Batuan Beku Luar letusan material vulkanisme gunung" }
+        ],
+        correct: "A",
+        explanation: "Batu Marmer berasal dari batuan gamping/kapur yang mengalami metamorfosis (perubahan wujud) akibat paparan suhu yang sangat tinggi di dekat magma. Perubahan akibat kontak langsung suhu panas ini dinamakan Metamorfosis Kontak."
+      },
+      {
+        id: 34,
+        category: "Pedosfer",
+        stimulus: "Metode mengelola kebun berpola tanam berselang-seling searah kemiringan bukit dianggap kurang efektif. Petani disarankan menanam berbagai jenis komoditas berbeda yang dibariskan melintang memotong lereng.",
+        question: "Teknik konservasi lahan pertanian secara vegetatif yang menempatkan barisan tanaman mengikuti dan memotong arah garis kontur disebut...",
+        options: [
+          { key: "A", text: "Pembuatan cekdam irigasi sederhana pembendung air" },
+          { key: "B", text: "Teknik rotasi tanaman crop rotation secara periodik" },
+          { key: "C", text: "Sistem perladangan berpindah slash and burn modern" },
+          { key: "D", text: "Teknik Contour Strip Cropping baris berselang-seling" },
+          { key: "E", text: "Pembuatan bangku terasering mekanik tahan guncangan" }
+        ],
+        correct: "D",
+        explanation: "Contour Strip Cropping adalah teknik konservasi tanah secara vegetatif dengan cara menanam tanaman berbeda-beda secara berselang-seling searah dengan garis kontur bukit. Opsi E (Terasering) adalah cara mekanik membuat undakan."
+      },
+      {
+        id: 35,
+        category: "Atmosfer",
+        stimulus: "Langit siang tampak cerah, namun perlahan muncul awan putih tipis yang berserat menjuntai menyerupai bulu ayam yang disapu angin kencang di ketinggian stratosfer.",
+        question: "Awan kristal es tersebut sering kali menjadi pertanda awal akan datangnya perubahan cuaca. Awan tipis dari kelompok paling tinggi tersebut adalah tipe awan...",
+        options: [
+          { key: "A", text: "Awan Cumulus putih tebal bergumpal-gumpal rata" },
+          { key: "B", text: "Awan Nimbostratus berlapis gelap tanpa bentuk" },
+          { key: "C", text: "Awan Cirrus berserat halus dan melayang mandiri" },
+          { key: "D", text: "Awan Altostratus menutupi hamparan redup merata" },
+          { key: "E", text: "Awan Stratocumulus kombinasi gulungan selimut" }
+        ],
+        correct: "C",
+        explanation: "Awan Cirrus (Ci) adalah kelompok awan tinggi yang berbentuk tipis, berserat putih seperti bulu ayam atau sutra, terbuat dari kristal es, dan posisinya terpisah-pisah tinggi di langit. Cumulus tebal bergumpal bawah rata."
+      },
+      {
+        id: 36,
+        category: "Hidrosfer",
+        stimulus: "Air laut di perairan pasifik menguap menjadi awan karena pemanasan intensif. Awan terbawa angin muson terus menyeberangi benua Eurasia, naik ke pegunungan tinggi, lalu menjatuhkan bongkahan es dan salju abadi di daratan beku.",
+        question: "Tipe perjalanan sirkulasi hidrologi lintas pulau hingga berubah wujud benda padat glasial tersebut dikelompokkan ke dalam jenis...",
+        options: [
+          { key: "A", text: "Siklus pendek karena hanya terjadi presipitasi laut" },
+          { key: "B", text: "Siklus freatik proses peresapan artesis bawah tanah" },
+          { key: "C", text: "Siklus sedang hujan turun wilayah dataran perbukitan" },
+          { key: "D", text: "Siklus musiman fenomena pergantian El Nino dan La Nina" },
+          { key: "E", text: "Siklus panjang uap air lautan menjadi salju daratan jauh" }
+        ],
+        correct: "E",
+        explanation: "Siklus air panjang (long cycle) terjadi saat uap air laut dibawa angin bergerak sangat jauh ke daratan benua tinggi/kutub dan turun dalam wujud kristal es atau salju pembentuk gletser darat. Siklus sedang turun sebagai hujan di dataran menengah laut, dan pendek hujan di atas laut itu sendiri."
+      },
+      {
+        id: 37,
+        category: "Litosfer",
+        stimulus: "Di kawasan selatan pesisir Kabupaten Bantul, terdapat fenomena bukit-bukit pasir luas tak beraturan (Gumuk Pasir Parangkusumo) yang materi pasirnya ditiup kencang oleh hembusan angin samudra lalu terakumulasi di daratan.",
+        question: "Proses pembentukan morfologi gumuk pasir oleh tenaga eksogen media angin tersebut merupakan hasil spesifik dari proses pengendapan berjenis...",
+        options: [
+          { key: "A", text: "Sedimentasi fasies laut fluvial tumpukan meander hilir" },
+          { key: "B", text: "Sedimentasi gletser abrasi wilayah kutub tundra dingin" },
+          { key: "C", text: "Sedimentasi proses vulkanisme akibat lelehan lahar beku" },
+          { key: "D", text: "Sedimentasi Aeolis yang membentuk sand dunes khas gurun" },
+          { key: "E", text: "Sedimentasi organik dari bangkai moluska terumbu karang" }
+        ],
+        correct: "D",
+        explanation: "Pengendapan material yang terbawa dan dibentuk oleh tenaga tiupan angin (seperti bukit gumuk pasir atau sand dunes) disebut proses Sedimentasi Aeolis. Fluvial berasal dari air sungai. Marine berasal dari air/gelombang laut."
+      },
+      {
+        id: 38,
+        category: "Atmosfer",
+        stimulus: "Lahan perkebunan tembakau Deli tiba-tiba mengering dan rusak. Warga menyadari sehari sebelumnya angin berhembus turun dari lereng pegunungan Bukit Barisan dengan suhu terlampau panas dan tidak membawa titik air hujan sedikit pun.",
+        question: "Tipe sirkulasi angin lokal yang memiliki sifat panas, kering, dan bersifat merusak tanaman perkebunan tersebut diidentifikasi sebagai...",
+        options: [
+          { key: "A", text: "Angin Muson pembawa pancaroba yang tidak stabil" },
+          { key: "B", text: "Angin Fohn dari bayangan hujan daerah pegunungan" },
+          { key: "C", text: "Angin Darat sisa-sisa hembusan konveksi malam hari" },
+          { key: "D", text: "Angin Siklon tropis dampak gaya coriolis lintang rendah" },
+          { key: "E", text: "Angin Pasat konvergen menuju zona doldrum ekuator" }
+        ],
+        correct: "B",
+        explanation: "Angin Fohn adalah angin yang bergerak turun dari punggung lereng pegunungan di daerah bayangan hujan, bersifat panas dan sangat kering sehingga bisa menyebabkan kelayuan tanaman (misal Angin Bohorok di Deli, Angin Kumbang di Cirebon)."
+      },
+      {
+        id: 39,
+        category: "Pedosfer",
+        stimulus: "Sebuah proyek jalan tol mengebor hingga pondasi dasar bukit. Tim insinyur harus menggali lebih dalam membuang lapisan regolith untuk menemukan alas batuan utuh penyangga pilar beton.",
+        question: "Dalam stratigrafi horizon pedosfer, zona batuan induk keras terbawah yang belum sama sekali lapuk dan utuh menopang tanah di atasnya dilabeli sebagai...",
+        options: [
+          { key: "A", text: "Horizon O (Organik humus murni pembusukan)" },
+          { key: "B", text: "Horizon A (Topsoil pencucian partikel aluvial)" },
+          { key: "C", text: "Horizon R (Bedrock atau batuan induk keras)" },
+          { key: "D", text: "Horizon B (Subsoil iluviasi akumulasi mineral)" },
+          { key: "E", text: "Horizon C (Bahan induk hancuran mula lapuk)" }
+        ],
+        correct: "C",
+        explanation: "Batuan induk keras (Bedrock) yang belum mengalami pelapukan dan menjadi dasar penopang profil tanah berada di posisi terbawah yakni Horizon R. Horizon C adalah batuan regolith yang baru mulai lapuk/pecah-pecah."
+      },
+      {
+        id: 40,
+        category: "Hidrosfer",
+        stimulus: "Seiring berjalannya waktu dan pengikisan vertikal yang konsisten menuruni lembah searah dengan struktur kemiringan asli patahan pegunungan sedimen, aliran sungai membentuk alur lembah V tajam yang dominan.",
+        question: "Aliran sungai yang secara genetika terbentuk dan mengalir murni mengikuti hukum kemiringan lereng asli batuan dasarnya dinamakan jenis sungai...",
+        options: [
+          { key: "A", text: "Sungai Konsekuen searah relief awal bentang alam" },
+          { key: "B", text: "Sungai Subsekuen anak cabang aliran tegak lurus" },
+          { key: "C", text: "Sungai Insekuen arus menyimpang karena rintangan" },
+          { key: "D", text: "Sungai Obsekuen aliran balik berlawanan kemiringan" },
+          { key: "E", text: "Sungai Resekuen bentukan sekunder sejajar sungai baru" }
+        ],
+        correct: "A",
+        explanation: "Sungai konsekuen adalah tipe sungai paling dasar yang arah alirannya mutlak searah dan dikendalikan oleh kemiringan relief asli batuan dasar daerah tersebut. Subsekuen mengalir mengikuti garis strike sesar batuan lembek. Obsekuen mengalir berlawanan arah dip batuan."
+      }
+    ];
+
+    // --- DATA SOAL URAIAN GEOGRAFI (5 SOAL) ---
+    const essaysData = [
+      {
+        id: 1,
+        category: "Litosfer",
+        question: "Jelaskan perbedaan mendasar antara tenaga endogen dan tenaga eksogen, serta berikan masing-masing 2 (dua) contoh proses atau bentang alam yang dihasilkannya!",
+        answerHTML: "<p><strong>Tenaga Endogen:</strong> Tenaga pembentuk muka bumi yang berasal dari dalam bumi dan umumnya bersifat membangun relief (dislokasi atau deformasi kulit bumi). Contoh: Pembentukan pegunungan lipatan (Orogenesa) dan Aktivitas gunung berapi (Vulkanisme).<br/><br/><strong>Tenaga Eksogen:</strong> Tenaga pembentuk muka bumi yang berasal dari luar bumi (pengaruh cuaca, air, angin) dan umumnya bersifat merombak atau merusak relief yang sudah ada. Contoh: Pelapukan batuan akibat suhu (Weathering) dan Pengikisan tebing oleh gelombang laut (Abrasi/Erosi).</p>"
+      },
+      {
+        id: 2,
+        category: "Pedosfer",
+        question: "Sebutkan dan jelaskan secara singkat urutan horizon tanah dari lapisan paling atas hingga batuan dasar (Horizon O, A, B, C, R)!",
+        answerHTML: "<ul class='list-disc pl-5 space-y-1'><li><strong>Horizon O:</strong> Lapisan paling atas, didominasi oleh bahan organik (humus, serasah daun) yang sedang mengalami pembusukan.</li><li><strong>Horizon A (Topsoil):</strong> Lapisan mineral yang bercampur dengan humus, merupakan zona pencucian unsur hara dan paling subur untuk tanaman.</li><li><strong>Horizon B (Subsoil):</strong> Zona penimbunan atau akumulasi mineral liat dan unsur hara yang tercuci dari Horizon A, strukturnya lebih padat.</li><li><strong>Horizon C:</strong> Lapisan bahan induk (regolith) yang sudah mulai mengalami pelapukan, transisi antara tanah dan batuan.</li><li><strong>Horizon R (Bedrock):</strong> Lapisan batuan induk keras dan pejal yang belum mengalami pelapukan.</li></ul>"
+      },
+      {
+        id: 3,
+        category: "Atmosfer",
+        question: "Indonesia sangat dipengaruhi oleh keberadaan angin muson. Jelaskan perbedaan proses terjadinya Angin Monsun Barat dan Angin Monsun Timur serta dampaknya terhadap musim di Indonesia!",
+        answerHTML: "<p><strong>Angin Monsun Barat:</strong> Bertiup pada bulan Oktober–April, ketika matahari berada di belahan bumi selatan. Angin bergerak dari Benua Asia menuju Australia melewati Samudra Hindia. Karena melewati lautan luas, angin ini membawa banyak uap air sehingga menyebabkan <em>Musim Penghujan</em> di Indonesia.<br/><br/><strong>Angin Monsun Timur:</strong> Bertiup pada bulan April–Oktober, ketika matahari berada di belahan bumi utara. Angin bergerak dari Benua Australia menuju Asia. Karena melewati daratan gurun Australia yang kering, angin ini membawa sedikit uap air sehingga menyebabkan <em>Musim Kemarau</em> di Indonesia.</p>"
+      },
+      {
+        id: 4,
+        category: "Hidrosfer",
+        question: "Dalam siklus hidrologi, terdapat 3 (tiga) jenis siklus yaitu Siklus Pendek, Sedang, dan Panjang. Jelaskan perbedaan rute pergerakan air pada ketiga siklus tersebut!",
+        answerHTML: "<ul class='list-disc pl-5 space-y-1'><li><strong>Siklus Pendek:</strong> Air laut menguap, mengalami kondensasi menjadi awan di atas laut itu sendiri, dan langsung turun kembali sebagai hujan di lautan.</li><li><strong>Siklus Sedang:</strong> Air laut menguap, dibawa oleh angin menuju ke wilayah daratan, mengalami kondensasi, turun sebagai hujan di daratan, lalu mengalir melalui sungai/air tanah kembali ke laut.</li><li><strong>Siklus Panjang:</strong> Air laut menguap, dibawa oleh angin sangat jauh hingga ke daerah lintang tinggi/pegunungan tinggi (suhu sangat dingin), mengalami sublimasi/kondensasi menjadi kristal es, jatuh sebagai salju, membentuk gletser, mencair, mengalir ke sungai, lalu perlahan kembali ke laut.</li></ul>"
+      },
+      {
+        id: 5,
+        category: "Atmosfer / Dinamika Iklim",
+        question: "Jelaskan apa yang dimaksud dengan fenomena El Nino dan La Nina, serta sebutkan dampaknya terhadap cuaca dan kehidupan pertanian di Indonesia!",
+        answerHTML: "<p><strong>El Nino:</strong> Fenomena memanasnya suhu permukaan laut di Samudra Pasifik bagian tengah dan timur, yang menyebabkan berkurangnya curah hujan di Indonesia. Dampaknya: Terjadi kemarau panjang, kekeringan lahan pertanian, dan meningkatnya risiko kebakaran hutan.<br/><br/><strong>La Nina:</strong> Fenomena mendinginnya suhu permukaan laut di Samudra Pasifik bagian tengah dan timur, yang menyebabkan meningkatnya pasokan uap air dan curah hujan di Indonesia. Dampaknya: Terjadi musim hujan yang lebih panjang dan lebat, serta meningkatnya risiko bencana hidrometeorologis seperti banjir dan tanah longsor yang dapat merusak tanaman pertanian.</p>"
+      }
+    ];
+
+    // --- STATE VARIABLES ---
+    let currentQIndex = 0;
+    let score = 0;
+    let selectedAnswer = null;
+    let isAnswered = false;
+    let showEssayAnswer = false;
+
+    // --- DOM ELEMENTS ---
+    const screens = {
+      start: document.getElementById('screen-start'),
+      quiz: document.getElementById('screen-quiz'),
+      result: document.getElementById('screen-result'),
+      essay: document.getElementById('screen-essay')
+    };
+
+    // Quiz Elements
+    const elCategory = document.getElementById('quiz-category');
+    const elProgressText = document.getElementById('quiz-progress-text');
+    const elProgressBar = document.getElementById('quiz-progress-bar');
+    
+    const elStimulusContainer = document.getElementById('quiz-stimulus-container');
+    const elStimulus = document.getElementById('quiz-stimulus');
+    
+    const elQuestion = document.getElementById('quiz-question');
+    const elOptions = document.getElementById('quiz-options');
+    const elFeedbackContainer = document.getElementById('quiz-feedback-container');
+    const elFeedbackBox = document.getElementById('quiz-feedback-box');
+    const elFeedbackIcon = document.getElementById('quiz-feedback-icon');
+    const elFeedbackTitle = document.getElementById('quiz-feedback-title');
+    const elFeedbackText = document.getElementById('quiz-feedback-text');
+    const elNextBtn = document.getElementById('quiz-next-btn');
+
+    // Result Elements
+    const elResultScore = document.getElementById('result-score');
+    const elResultCorrect = document.getElementById('result-correct');
+    const elResultTotal = document.getElementById('result-total');
+    const elResultMessage = document.getElementById('result-message');
+    const elResultCircle = document.getElementById('result-circle');
+
+    // Essay Elements
+    const elEssayContainer = document.getElementById('essay-container');
+    const elEssayToggleBtn = document.getElementById('essay-toggle-btn');
+
+    // --- FUNCTIONS ---
+    function showScreen(screenName) {
+      Object.values(screens).forEach(s => s.classList.add('hidden'));
+      screens[screenName].classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function startQuiz() {
+      currentQIndex = 0;
+      score = 0;
+      selectedAnswer = null;
+      isAnswered = false;
+      showScreen('quiz');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questionsData[currentQIndex];
+      const progressPercent = ((currentQIndex + 1) / questionsData.length) * 100;
+
+      elCategory.textContent = q.category;
+      elProgressText.textContent = `Soal ${currentQIndex + 1} / ${questionsData.length}`;
+      elProgressBar.style.width = `${progressPercent}%`;
+      
+      // Hide stimulus box if not available
+      if (q.stimulus && q.stimulus.trim() !== '') {
+        elStimulusContainer.classList.remove('hidden');
+        elStimulus.textContent = q.stimulus;
+      } else {
+        elStimulusContainer.classList.add('hidden');
+      }
+      
+      elQuestion.textContent = q.question;
+      
+      elNextBtn.innerHTML = currentQIndex === questionsData.length - 1 
+        ? `Selesaikan Pilihan Ganda <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>`
+        : `Soal Berikutnya <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>`;
+
+      renderOptions();
+      elFeedbackContainer.classList.add('hidden');
+    }
+
+    function renderOptions() {
+      const q = questionsData[currentQIndex];
+      elOptions.innerHTML = '';
+
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        
+        let btnClass = "w-full text-left p-4 rounded-xl border border-slate-600 bg-slate-700/40 hover:bg-teal-600/20 transition duration-200 flex items-start gap-4";
+        let letterClass = "flex-shrink-0 w-8 h-8 rounded-full bg-slate-600 text-white flex items-center justify-center font-bold text-sm";
+        
+        if (!isAnswered) {
+          btn.style.cursor = "pointer";
+          btn.onclick = () => selectOption(opt.key);
+        } else {
+          btn.disabled = true;
+          btnClass = "w-full text-left p-4 rounded-xl border flex items-start gap-4 opacity-60";
+          
+          if (opt.key === q.correct) {
+            btnClass = "w-full text-left p-4 rounded-xl border border-emerald-500 bg-emerald-900/40 flex items-start gap-4";
+            letterClass = "flex-shrink-0 w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-sm";
+          } else if (opt.key === selectedAnswer && selectedAnswer !== q.correct) {
+            btnClass = "w-full text-left p-4 rounded-xl border border-rose-500 bg-rose-900/40 flex items-start gap-4";
+            letterClass = "flex-shrink-0 w-8 h-8 rounded-full bg-rose-500 text-white flex items-center justify-center font-bold text-sm";
+          }
+        }
+
+        btn.className = btnClass;
+        btn.innerHTML = `
+          <span class="${letterClass}">${opt.key}</span>
+          <span class="pt-1 text-slate-200">${opt.text}</span>
+        `;
+        elOptions.appendChild(btn);
+      });
+    }
+
+    function selectOption(key) {
+      if (isAnswered) return;
+      isAnswered = true;
+      selectedAnswer = key;
+
+      const q = questionsData[currentQIndex];
+      const isCorrect = (key === q.correct);
+
+      if (isCorrect) score++;
+
+      renderOptions(); // Re-render to show colors
+      showFeedback(isCorrect, q.explanation);
+    }
+
+    function showFeedback(isCorrect, explanation) {
+      elFeedbackContainer.classList.remove('hidden');
+      
+      if (isCorrect) {
+        elFeedbackBox.className = "p-6 rounded-2xl border bg-emerald-900/30 border-emerald-500/50 text-emerald-100 mb-6";
+        elFeedbackIcon.innerHTML = `<svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+        elFeedbackTitle.textContent = "Jawaban Kamu Tepat!";
+      } else {
+        elFeedbackBox.className = "p-6 rounded-2xl border bg-rose-900/30 border-rose-500/50 text-rose-100 mb-6";
+        elFeedbackIcon.innerHTML = `<svg class="w-7 h-7 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+        elFeedbackTitle.textContent = "Jawaban Kamu Kurang Tepat";
+      }
+
+      elFeedbackText.innerHTML = `<strong class="font-semibold">Pembahasan:</strong> ${explanation}`;
+    }
+
+    function handleNextQuestion() {
+      if (currentQIndex < questionsData.length - 1) {
+        currentQIndex++;
+        selectedAnswer = null;
+        isAnswered = false;
+        renderQuestion();
+      } else {
+        showResultScreen();
+      }
+    }
+
+    function showResultScreen() {
+      const total = questionsData.length;
+      const finalScore = Math.round((score / total) * 100);
+      
+      elResultScore.textContent = finalScore;
+      elResultCorrect.textContent = score;
+      elResultTotal.textContent = total;
+      
+      elResultCircle.setAttribute('stroke-dasharray', `${finalScore}, 100`);
+
+      if (finalScore >= 80) {
+        elResultMessage.textContent = "Luar biasa! Pemahaman geografimu sudah sangat mantap.";
+      } else if (finalScore >= 60) {
+        elResultMessage.textContent = "Kerja bagus! Sedikit lagi menguasai materi 4 bab ini.";
+      } else {
+        elResultMessage.textContent = "Terus semangat belajar! Yuk pelajari lagi materi Litosfer hingga Hidrosfer.";
+      }
+
+      showScreen('result');
+    }
+
+    function goToEssay() {
+      showEssayAnswer = false;
+      renderEssays();
+      showScreen('essay');
+    }
+
+    function renderEssays() {
+      elEssayToggleBtn.textContent = showEssayAnswer ? 'Sembunyikan Kunci Jawaban' : 'Lihat Kunci Jawaban';
+      elEssayContainer.innerHTML = '';
+
+      essaysData.forEach((essay, index) => {
+        const div = document.createElement('div');
+        div.className = "bg-slate-800 border border-slate-700 rounded-xl p-6 md:p-8 shadow-md";
+        
+        let answerBlock = '';
+        if (showEssayAnswer) {
+          answerBlock = `
+            <div class="mt-6 p-5 bg-teal-900/20 border border-teal-500/30 rounded-lg animate-fade-in-up">
+              <h4 class="font-bold text-teal-300 mb-2 flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Referensi Jawaban:
+              </h4>
+              <div class="text-slate-300 text-sm md:text-base space-y-2">
+                ${essay.answerHTML}
+              </div>
+            </div>
+          `;
+        }
+
+        div.innerHTML = `
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center font-bold text-teal-300">
+              ${index + 1}
+            </div>
+            <div class="w-full">
+              <span class="text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-2 block">${essay.category}</span>
+              <p class="text-lg leading-relaxed text-slate-100 whitespace-pre-wrap">${essay.question}</p>
+              
+              <div class="mt-4">
+                <textarea class="w-full bg-slate-900 border border-slate-600 rounded-lg p-4 text-slate-200 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 placeholder-slate-500 min-h-[120px]" placeholder="Ketik jawaban kamu di sini untuk latihan mandiri..."></textarea>
+              </div>
+              
+              ${answerBlock}
+            </div>
+          </div>
+        `;
+        
+        elEssayContainer.appendChild(div);
+      });
+    }
+
+    function toggleEssayAnswers() {
+      showEssayAnswer = !showEssayAnswer;
+      renderEssays();
+    }
+
+    function goHome() {
+      showScreen('start');
+    }
+  </script>
+</body>
+</html>
